@@ -2,14 +2,20 @@ using UnityEngine;
 
 public class BugScript : MonoBehaviour
 {
+    private enum BugState { 
+        Wander,
+        TurnAround
+    }
+    private BugState state = BugState.Wander;
     [SerializeField] private float moveSpeed = 40f;
     [SerializeField] private float turnSpeed = 40f;
+    [SerializeField] private float edgeCorrectionMoveSpeedModifyer = 0.1f;
+    [SerializeField] private float edgeCorrectionTurnSpeedModifyer = 2f;
     private float turnDirectionModifyer;
     [SerializeField] private Canvas canvas;
     private RectTransform canvasRect;
     private RectTransform rectTransform;
     private int cornersOnTable = 0;
-    private bool onTable = true;
     private bool holdTurnDirection = false;
     private float rotationTimeOffset = 0f;
     private struct CanvasCorners
@@ -45,59 +51,54 @@ public class BugScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        TableCheck();
         float offsetTime = Time.time + rotationTimeOffset;
-        if (onTable)
+        if (state == BugState.Wander)
         {
-            rectTransform.Rotate(0f, 0f, turnSpeed * Time.deltaTime * (Mathf.Sin(offsetTime*5f)) * Mathf.Sin(offsetTime*34f));
+            float frontMargin = 100f + 100f*Mathf.Sin(offsetTime);
+            if(!TableCheck(frontMargin)) state = BugState.TurnAround;
+
+            rectTransform.Rotate(0f, 0f, turnSpeed * Time.deltaTime * (Mathf.Sin(offsetTime * 5f)) * Mathf.Sin(offsetTime * 34f));
             rectTransform.position += rectTransform.up * moveSpeed * Time.deltaTime;
-        }
-        else
-        {
-            rectTransform.Rotate(0f, 0f, turnSpeed * Time.deltaTime * turnDirectionModifyer);//turn in a random direction until we are back on the table
-            rectTransform.position += rectTransform.up * (moveSpeed/2f) * Time.deltaTime;
-        }
-        
-
-
-
-
-        if (!onTable)
-        {
-            if (!holdTurnDirection) turnDirectionModifyer = turnDirectionModifyer * -1;
-            holdTurnDirection = true;
-        }
-        else
-        {
             holdTurnDirection = false;
+        }
+        if (state == BugState.TurnAround)
+        {
+            if (TableCheck(200)) state = BugState.Wander;
+
+            if (!holdTurnDirection)
+            {
+                if(Random.value < 0.5f) turnDirectionModifyer = turnDirectionModifyer * -1;
+            }
+            holdTurnDirection = true;
+
+            rectTransform.Rotate(0f, 0f, turnSpeed * edgeCorrectionTurnSpeedModifyer * Time.deltaTime * turnDirectionModifyer);//turn in a random direction until we are back on the table
+            //rectTransform.position += rectTransform.up * moveSpeed * edgeCorrectionMoveSpeedModifyer * Time.deltaTime;
         }
     }
 
-    private void TableCheck()
+    private bool TableCheck(float forwardCornerMargin)
     {
-        cornersOnTable = 4;
+        int validCornerCount = 2;
+        cornersOnTable = validCornerCount;
         Vector3[] rectCorners = new Vector3[4];
         rectTransform.GetWorldCorners(rectCorners);
         for (int i = 0; i < 4; i++)
         {
-            if(i == 1 || i == 2)
+            Vector3 localPoint;
+            if (i == 1 || i == 2)
             {
-                rectCorners[i] += rectTransform.up*50;
+                rectCorners[i] += rectTransform.up*forwardCornerMargin;
+                localPoint = canvasRect.InverseTransformPoint(rectCorners[i]);
+                if (!canvasRect.rect.Contains(localPoint))
+                {
+                    cornersOnTable -= 1;
+                }
             }
-
-            Vector3 localPoint = canvasRect.InverseTransformPoint(rectCorners[i]);
-            if (!canvasRect.rect.Contains(localPoint))
-            {
-                cornersOnTable -= 1;
-            }
         }
-        if (cornersOnTable < 4)
+        if (cornersOnTable < validCornerCount)
         {
-            onTable = false;
+            return false;
         }
-        else
-        {
-            onTable = true;
-        }
+        return true;
     }
 }
