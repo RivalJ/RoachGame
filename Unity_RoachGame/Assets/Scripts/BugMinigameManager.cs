@@ -51,6 +51,7 @@ public class BugMinigameManager : MonoBehaviour
                     out tableClickPoint
                 );
 
+                /*
                 Debug.Log($"Calculated Local Point: {tableClickPoint}");
 
                 // 2. Programmatically create a new UI GameObject for the marker
@@ -67,6 +68,7 @@ public class BugMinigameManager : MonoBehaviour
                 // 5. Turn it red so you can easily see it
                 var markerImage = marker.GetComponent<UnityEngine.UI.Image>();
                 markerImage.color = Color.red;
+                */
             }
         }
     }
