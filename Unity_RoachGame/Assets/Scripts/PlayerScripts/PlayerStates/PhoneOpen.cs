@@ -1,16 +1,8 @@
 using UnityEngine;
 
-public class PhoneOpen : IPlayerState
+public class PhoneOpen : PlayerState
 {
-    public void Enter()
-    {
-
-    }
-    public void Exit()
-    {
-
-    }
-    public void Update()
+    public PhoneOpen() : base(PlayerStates.PhoneOpen)
     {
 
     }

@@ -580,10 +580,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -850,6 +850,7 @@ GameObject:
   - component: {fileID: 170737252}
   - component: {fileID: 170737254}
   - component: {fileID: 170737251}
+  - component: {fileID: 170737255}
   m_Layer: 0
   m_Name: GoDown
   m_TagString: Untagged
@@ -955,8 +956,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05eedd015acf9b84b923a55b3f3f2e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseNavTrigger
-  target: 0
+  target: 1
   playerStateManager: {fileID: 464615647}
+--- !u!114 &170737255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 170737249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d7751db5d2ebb439b4ef35ef9f711b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComponentVisibleOnState
+  visibleOn: 0200000003000000
+  playerstateManager: {fileID: 464615647}
+  componentToDisable: {fileID: 170737252}
 --- !u!1001 &215454264
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2325,6 +2341,7 @@ GameObject:
   - component: {fileID: 603477582}
   - component: {fileID: 603477584}
   - component: {fileID: 603477581}
+  - component: {fileID: 603477585}
   m_Layer: 0
   m_Name: GoLeft
   m_TagString: Untagged
@@ -2430,8 +2447,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05eedd015acf9b84b923a55b3f3f2e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseNavTrigger
-  target: 1
+  target: 2
   playerStateManager: {fileID: 464615647}
+--- !u!114 &603477585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603477579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d7751db5d2ebb439b4ef35ef9f711b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComponentVisibleOnState
+  visibleOn: 0100000003000000
+  playerstateManager: {fileID: 464615647}
+  componentToDisable: {fileID: 603477582}
 --- !u!224 &652606786 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4974305835657914293, guid: 39d6c245bc9aa2b46af39deaacfefff2, type: 3}
@@ -3521,118 +3553,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4974305835657914293, guid: 39d6c245bc9aa2b46af39deaacfefff2, type: 3}
   m_PrefabInstance: {fileID: 940802868}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &978466238
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 978466242}
-  - component: {fileID: 978466241}
-  - component: {fileID: 978466240}
-  - component: {fileID: 978466239}
-  m_Layer: 0
-  m_Name: Cube
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!65 &978466239
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 978466238}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &978466240
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 978466238}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &978466241
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 978466238}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &978466242
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 978466238}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01, y: 10.85, z: -4.93}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &989651272
 GameObject:
   m_ObjectHideFlags: 0
@@ -4867,6 +4787,7 @@ GameObject:
   - component: {fileID: 1371727341}
   - component: {fileID: 1371727343}
   - component: {fileID: 1371727340}
+  - component: {fileID: 1371727344}
   m_Layer: 0
   m_Name: GoRight
   m_TagString: Untagged
@@ -4972,8 +4893,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05eedd015acf9b84b923a55b3f3f2e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseNavTrigger
-  target: 2
+  target: 3
   playerStateManager: {fileID: 464615647}
+--- !u!114 &1371727344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371727338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d7751db5d2ebb439b4ef35ef9f711b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComponentVisibleOnState
+  visibleOn: 02000000
+  playerstateManager: {fileID: 464615647}
+  componentToDisable: {fileID: 1371727341}
 --- !u!1 &1372285133
 GameObject:
   m_ObjectHideFlags: 0
@@ -4987,6 +4923,7 @@ GameObject:
   - component: {fileID: 1372285136}
   - component: {fileID: 1372285138}
   - component: {fileID: 1372285135}
+  - component: {fileID: 1372285139}
   m_Layer: 0
   m_Name: GoUp
   m_TagString: Untagged
@@ -5092,8 +5029,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05eedd015acf9b84b923a55b3f3f2e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseNavTrigger
-  target: 2
+  target: 3
   playerStateManager: {fileID: 464615647}
+--- !u!114 &1372285139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372285133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d7751db5d2ebb439b4ef35ef9f711b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComponentVisibleOnState
+  visibleOn: 01000000
+  playerstateManager: {fileID: 464615647}
+  componentToDisable: {fileID: 1372285136}
 --- !u!224 &1443383977 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4974305835657914293, guid: 39d6c245bc9aa2b46af39deaacfefff2, type: 3}
@@ -7451,4 +7403,3 @@ SceneRoots:
   - {fileID: 464615644}
   - {fileID: 1578520464}
   - {fileID: 219984754}
-  - {fileID: 978466242}

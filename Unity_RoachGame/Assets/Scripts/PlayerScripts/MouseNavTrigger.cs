@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MouseNavTrigger : MonoBehaviour
 {
-    [SerializeField] PlayerStateManager.States target;
+    [SerializeField] PlayerState.PlayerStates target;
     [SerializeField] PlayerStateManager playerStateManager;
 
     public void OnMouseNavigation()

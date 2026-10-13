@@ -1,18 +1,9 @@
 using UnityEngine;
 
-public class LookingDesk : IPlayerState
+public class LookingDesk : PlayerState
 {
-    public void Enter()
+    public LookingDesk() : base(PlayerStates.LookingDesk)
     {
 
     }
-    public void Exit() 
-    { 
-    
-    }
-    public void Update() 
-    { 
-    
-    }
-
 }

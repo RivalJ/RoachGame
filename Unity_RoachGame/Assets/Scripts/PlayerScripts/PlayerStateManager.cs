@@ -3,17 +3,10 @@ using UnityEngine.EventSystems;
 
 public class PlayerStateManager : MonoBehaviour
 {
-    private IPlayerState currentState;
-    public IPlayerState PlayerState { get { return currentState; } }
+    private PlayerState currentState;
+    public PlayerState PlayerState { get { return currentState; } }
     [SerializeField] private Animator playerAnimator;
-    public enum States
-    {
-        LookingDesk,
-        LookingLeft,
-        LookingForward,
-        PhoneOpen
-    }
-    public void OnMouseNavigation(States target)
+    public void OnMouseNavigation(PlayerState.PlayerStates target)
     {
         playerAnimator.ResetTrigger("Desk");
         playerAnimator.ResetTrigger("Left");
@@ -21,19 +14,19 @@ public class PlayerStateManager : MonoBehaviour
 
         switch (target)
         {
-            case States.LookingDesk:
+            case PlayerState.PlayerStates.LookingDesk:
                 ChangeState(new LookingDesk());
                 playerAnimator.SetTrigger("Desk");
                 break;
-            case States.LookingLeft:
+            case PlayerState.PlayerStates.LookingLeft:
                 ChangeState(new LookingLeft());
                 playerAnimator.SetTrigger("Left");
                 break;
-            case States.LookingForward:
+            case PlayerState.PlayerStates.LookingForward:
                 ChangeState(new LookingForward());
                 playerAnimator.SetTrigger("Forward");
                 break;
-            case States.PhoneOpen:
+            case PlayerState.PlayerStates.PhoneOpen:
                 ChangeState(new PhoneOpen());
                 break;
         }
@@ -49,15 +42,17 @@ public class PlayerStateManager : MonoBehaviour
         currentState?.Update();
     }
 
-    private void ChangeState(IPlayerState newState)
+    private void ChangeState(PlayerState newState)
     {
-        if (currentState != newState)
+        if (newState != null)
         {
-            Debug.Log(newState.ToString());
-            currentState?.Exit();
-            currentState = newState;
-            currentState.Enter();
+            if(currentState == null || currentState?.Handle != newState.Handle)
+            {
+                Debug.Log(newState.ToString());
+                currentState?.Exit();
+                currentState = newState;
+                currentState.Enter();
+            }
         }
-        else return;
     }
 }

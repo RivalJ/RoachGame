@@ -1,16 +1,8 @@
 using UnityEngine;
 
-public class LookingForward : IPlayerState
+public class LookingForward : PlayerState
 {
-    public void Enter()
-    {
-
-    }
-    public void Exit()
-    {
-
-    }
-    public void Update()
+    public LookingForward() : base(PlayerStates.LookingForward)
     {
 
     }

@@ -1,16 +1,8 @@
 using UnityEngine;
 
-public class LookingLeft : IPlayerState
+public class LookingLeft : PlayerState
 {
-    public void Enter()
-    {
-
-    }
-    public void Exit()
-    {
-
-    }
-    public void Update()
+    public LookingLeft() : base(PlayerStates.LookingLeft)
     {
 
     }
