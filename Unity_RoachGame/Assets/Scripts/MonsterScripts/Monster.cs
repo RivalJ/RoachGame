@@ -20,13 +20,13 @@ public class Monster : MonoBehaviour
     }
     protected ActionState currentActionState;
     public ActionState CurrentActionState => currentActionState;
-    void Start()
+    protected virtual void Start()
     {
         currentMasterState = MasterState.Inactive;
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
         switch (currentMasterState)
         {

@@ -21,7 +21,7 @@ public class ComponentVisibleOnState : MonoBehaviour
         if (playerstateManager != null)
         {
             foreach(PlayerState.PlayerStates handle in visibleOn){
-                if (playerstateManager.PlayerState.Handle == handle)
+                if (playerstateManager.PlayerState?.Handle == handle)
                 {
                     componentToDisable.enabled = true;
                     return;
