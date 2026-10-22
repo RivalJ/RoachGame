@@ -5,12 +5,11 @@ using System.Threading;
 
 public class DoorMonster : Monster
 {
-    private float timer = 0f;
-    private float aggressionTimer;
-    private float arrivalTime = 10f;
-    private float retreatTime = 20f;
-    private float attackTime = 10f;
-    private float aggressionTime = 3f;
+    
+    [SerializeField] private GameTimer arrivalTimer = new GameTimer(GameTimer.TimerType.Repeating);
+    [SerializeField] private GameTimer retreatTimer = new GameTimer(GameTimer.TimerType.Repeating);
+    [SerializeField] private GameTimer attackTimer = new GameTimer(GameTimer.TimerType.Repeating);
+    [SerializeField] private GameTimer aggressionTimer = new GameTimer(GameTimer.TimerType.Repeating);
 
     [SerializeField] Slider doorSlider;
     [SerializeField]private float defaultDoorSlideRate = 1f;
@@ -45,7 +44,7 @@ public class DoorMonster : Monster
     protected override void ApproachingUpdate()
     {
         currentDoorSlideRate = defaultDoorSlideRate;
-        RunStateTimer(arrivalTime, ActionState.Attacking);
+        RunStateTimer(arrivalTimer, ActionState.Attacking);
     }
     protected override void AttackingUpdate()
     {
@@ -53,16 +52,10 @@ public class DoorMonster : Monster
         currentDoorSlideRate = monsterDoorSlideRate;
         if(doorSlider.value < attackDoorOpenAmount)
         {
-            aggressionTimer += Time.deltaTime;
-            if(aggressionTimer >= aggressionTime)
-            {
-                aggressionTimer = 0;
-                timer = 0;
-                currentActionState = ActionState.Jumpscare;
-                return;
-            }
+            RunStateTimer(aggressionTimer, ActionState.Jumpscare);
+            if (aggressionTimer.onTimeout) return;
         }
-        RunStateTimer(attackTime, ActionState.Retreating);
+        RunStateTimer(attackTimer, ActionState.Retreating);
     }
     protected override void JumpscareUpdate()
     {
@@ -74,18 +67,9 @@ public class DoorMonster : Monster
     {
         doorPuppet.SetActive(false);
         currentDoorSlideRate = defaultDoorSlideRate;
-        RunStateTimer(retreatTime, ActionState.Approaching);
+        RunStateTimer(retreatTimer, ActionState.Approaching);
     }
-    private void RunStateTimer(float targetTime, ActionState targetState)
-    {
-        timer += Time.deltaTime;
-        if(timer >= targetTime)
-        {
-            timer = 0;
-            currentActionState = targetState;
-            Debug.Log($"changing state {targetState}");
-        }
-    }
+
     private void OnDoorMoved(float newValue)
     {
         if(currentActionState == ActionState.Attacking)

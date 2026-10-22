@@ -59,6 +59,25 @@ public class Monster : MonoBehaviour
                 break;
         }
     }
+
+    protected void RunStateTimer(GameTimer timer, ActionState targetState)
+    {
+        timer.Tick(Time.deltaTime);
+        if (timer.onTimeout)
+        {
+            currentActionState = targetState;
+            Debug.Log($"changing state {targetState}");
+        }
+    }
+    protected void RunStateTimer(GameTimer timer, MasterState targetState)
+    {
+        timer.Tick(Time.deltaTime);
+        if (timer.onTimeout)
+        {
+            currentMasterState = targetState;
+            Debug.Log($"changing master state {targetState}");
+        }
+    }
     protected virtual void ApproachingUpdate() { }
     protected virtual void AttackingUpdate() { }
     protected virtual void JumpscareUpdate() { }
