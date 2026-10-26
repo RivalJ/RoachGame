@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Monster : MonoBehaviour
 {
+    public string MonsterName { get; private set; }
     public enum MasterState
     {
         Active,
