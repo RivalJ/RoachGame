@@ -1,8 +1,14 @@
+using ExitGames.Client.Photon;
+using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 
-public class Monster : MonoBehaviour
+public class Monster : MonoBehaviourPunCallbacks
 {
-    public string MonsterName { get; private set; }
+    [SerializeField] private string monsterName;
+    public string MonsterName => monsterName;
+    private int aggression;
+    public int Aggression => aggression;
     public enum MasterState
     {
         Active,
@@ -21,6 +27,22 @@ public class Monster : MonoBehaviour
     }
     protected ActionState currentActionState;
     public ActionState CurrentActionState => currentActionState;
+
+    public override void OnRoomPropertiesUpdate(ExitGames.Client.Photon.Hashtable propertiesThatChanged)
+    {
+        string myNetworkKey = $"{PhotonNetwork.LocalPlayer.ActorNumber}_{MonsterName}";
+
+        if (propertiesThatChanged.ContainsKey(myNetworkKey))
+        {
+            int newAggression = (int)propertiesThatChanged[myNetworkKey];
+            UpdateAggression(newAggression);
+        }
+    }
+    private int UpdateAggression(int newAggressionTotal)
+    {
+        return aggression = newAggressionTotal;
+    }
+    #region StateLogic
     protected virtual void Start()
     {
         currentMasterState = MasterState.Inactive;
@@ -85,4 +107,5 @@ public class Monster : MonoBehaviour
     protected virtual void RetreatingUpdate() { }
     protected virtual void PausedUpdate() { }
     protected virtual void InactiveUpdate() { }
+    #endregion
 }

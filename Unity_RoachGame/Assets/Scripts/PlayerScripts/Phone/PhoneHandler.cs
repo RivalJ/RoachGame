@@ -21,6 +21,8 @@ public class PhoneHandler : MonoBehaviour
     [Header("DEBUG")]
     [SerializeField] private List<string> players = new List<string>();
 
+    private MonsterManager monsterManager;
+
     void Start()
     {
         playerMenu.SetActive(true);
@@ -31,6 +33,16 @@ public class PhoneHandler : MonoBehaviour
             GameObject gameObject = Instantiate(playerButton, playerListArea, false);
             PlayerButton pb = gameObject.GetComponent<PlayerButton>();
             if (pb != null) pb.Setup(this);
+        }
+
+        monsterManager = MonsterManager.Instance;
+        if(monsterManager != null)
+        {
+            foreach(Monster monster in monsterManager.Monsters)
+            {
+                GameObject gameObject = Instantiate(monsterButton, monsterListArea, false);
+                MonsterButton mb = gameObject.GetComponent<MonsterButton>();
+            }
         }
     }
 
