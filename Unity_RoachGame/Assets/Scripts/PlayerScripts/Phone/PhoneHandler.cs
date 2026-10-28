@@ -42,6 +42,7 @@ public class PhoneHandler : MonoBehaviour
             {
                 GameObject gameObject = Instantiate(monsterButton, monsterListArea, false);
                 MonsterButton mb = gameObject.GetComponent<MonsterButton>();
+                mb.Setup(monster);
             }
         }
     }

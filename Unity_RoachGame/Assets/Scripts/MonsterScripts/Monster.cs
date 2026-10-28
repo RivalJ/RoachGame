@@ -1,10 +1,12 @@
 using ExitGames.Client.Photon;
 using Photon.Pun;
 using Photon.Realtime;
+using System;
 using UnityEngine;
 
 public class Monster : MonoBehaviourPunCallbacks
 {
+    public static Action<Monster> onMonsterAggressionUpdate;
     [SerializeField] private string monsterName;
     public string MonsterName => monsterName;
     private int aggression;
@@ -40,7 +42,9 @@ public class Monster : MonoBehaviourPunCallbacks
     }
     private int UpdateAggression(int newAggressionTotal)
     {
-        return aggression = newAggressionTotal;
+        aggression = newAggressionTotal;
+        onMonsterAggressionUpdate?.Invoke(this);
+        return aggression;
     }
     #region StateLogic
     protected virtual void Start()

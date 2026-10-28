@@ -90,10 +90,54 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6956578738609519351, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
       propertyPath: m_Name
-      value: PhoneButton
+      value: MonsterButton
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6956578738609519351, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3014022330675026349}
   m_SourcePrefab: {fileID: 100100000, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+--- !u!1 &866330916611235130 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6956578738609519351, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+  m_PrefabInstance: {fileID: 7822586396435539917}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3014022330675026349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866330916611235130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ad03f376445dfc4294090ccc871fd72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterButton
+  nameText: {fileID: 1995905457534730293}
+  descriptionText: {fileID: 3287910188241717998}
+--- !u!114 &1995905457534730293 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8592174923744077816, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+  m_PrefabInstance: {fileID: 7822586396435539917}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &3287910188241717998 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4696805831539092771, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+  m_PrefabInstance: {fileID: 7822586396435539917}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

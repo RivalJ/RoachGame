@@ -12,7 +12,18 @@ public class MonsterManager : MonoBehaviour
     [SerializeField] private List<Monster> monsters = new List<Monster>();
     public IReadOnlyList<Monster> Monsters => monsters;
 
-    private void UpdateMonsterAggression(int playerID, string monsterName, int amount)
+    public Monster GetMonsterFromList(string name)
+    {//ideally I'd just use a dictionary but this list is so small it doesn't really matter
+        foreach(Monster monster in monsters)
+        {
+            if(monster.MonsterName == name)
+            {
+                return monster;
+            }
+        }
+        return null;
+    }
+    public void UpdateMonsterAggression(int playerID, string monsterName, int amount)
     {
         string dynamicKey = $"{playerID}_{monsterName}";
         PhotonNetwork.CurrentRoom.SetCustomProperties(new ExitGames.Client.Photon.Hashtable { { dynamicKey, amount } });
