@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133ee5f9fb2120149859335a411de50c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkManager
+  rooms: {fileID: 11400000, guid: 1a59a689bc2a7ff47b1d9c2a45ea2700, type: 2}
