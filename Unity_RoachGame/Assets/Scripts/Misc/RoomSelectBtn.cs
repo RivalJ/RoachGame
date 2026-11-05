@@ -1,11 +1,14 @@
+using TMPro;
 using UnityEngine;
 
 public class RoomSelectBtn : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private string roomName;
+    [SerializeField] TextMeshProUGUI roomNameText;
+    public void Setup(string _roomName)
     {
-        
+        roomName = _roomName;
+        if(roomNameText != null ) roomNameText.text = roomName;
     }
 
     // Update is called once per frame
