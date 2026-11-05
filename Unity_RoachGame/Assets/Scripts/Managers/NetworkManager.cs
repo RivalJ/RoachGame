@@ -23,6 +23,7 @@ public class NetworkManager : MonoBehaviourPunCallbacks
     }
     void Start()
     {
+        if (!PhotonNetwork.IsConnectedAndReady) SceneManager.LoadScene("MainMenu");
         PhotonNetwork.ConnectUsingSettings();
     }
     public override void OnJoinedLobby()
