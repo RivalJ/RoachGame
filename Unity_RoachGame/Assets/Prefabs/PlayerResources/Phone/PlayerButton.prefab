@@ -100,6 +100,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2940056435841389090}
   m_SourcePrefab: {fileID: 100100000, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+--- !u!114 &5203392665401539671 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8592174923744077816, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+  m_PrefabInstance: {fileID: 4542904550715644847}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &6881808230498148696 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6956578738609519351, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
@@ -117,3 +128,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8135e92f9aeed2b4799f6b5ecdece8f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerButton
+  playerName: {fileID: 5203392665401539671}
+  playerScore: {fileID: 9089895286380672652}
+--- !u!114 &9089895286380672652 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4696805831539092771, guid: aa6a3231270836f48b39f41ed30b1fba, type: 3}
+  m_PrefabInstance: {fileID: 4542904550715644847}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

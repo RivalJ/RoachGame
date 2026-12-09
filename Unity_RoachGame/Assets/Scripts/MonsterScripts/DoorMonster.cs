@@ -19,12 +19,14 @@ public class DoorMonster : Monster
     [SerializeField] GameObject doorPuppet;
     private float attackDoorOpenAmount = 10f;
     private float currentDoorSlideRate;
-    private void OnEnable()
+    public override void OnEnable()
     {
+        base.OnEnable();
         doorSlider.onValueChanged.AddListener(OnDoorMoved);
     }
-    private void OnDisable()
+    public override void OnDisable()
     {
+        base.OnDisable();
         doorSlider.onValueChanged.RemoveListener(OnDoorMoved);
     }
     protected override void Start()
@@ -34,7 +36,7 @@ public class DoorMonster : Monster
         doorPuppet.SetActive(false);
         monsterOutline.SetActive(false);
 
-        currentMasterState = MasterState.Active;//DEBUG, REMOVE THIS LATER
+        //currentMasterState = MasterState.Active;//DEBUG, REMOVE THIS LATER
     }
     protected override void Update()
     {

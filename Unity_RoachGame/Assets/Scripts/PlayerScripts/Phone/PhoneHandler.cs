@@ -4,8 +4,6 @@ using System.Collections.Generic;
 
 public class PhoneHandler : MonoBehaviour
 {
-    //create multiplayer manager class to handle multiplayer events(no shit)
-    //need player photon object and score
     [Header("Player menu objects")]
     [SerializeField] private GameObject playerMenu;
     [SerializeField] private RectTransform playerListArea;
@@ -18,33 +16,81 @@ public class PhoneHandler : MonoBehaviour
     [SerializeField] private GameObject playerButton;
     [SerializeField] private GameObject monsterButton;
 
-    [Header("DEBUG")]
-    [SerializeField] private List<string> players = new List<string>();
+    [Header("Other")]
+    [SerializeField] private MultiplayerManager multiplayerManager;
 
     private MonsterManager monsterManager;
 
-    void Start()
+    private void OnEnable()
+    {
+        var manager = GetMultiplayerManager();
+        if (manager != null)
+        {
+            manager.OnPlayerListChanged += RefreshPlayerList;
+        }
+
+        RefreshPlayerList();
+    }
+
+    private void OnDisable()
+    {
+        var manager = GetMultiplayerManager();
+        if (manager != null)
+        {
+            manager.OnPlayerListChanged -= RefreshPlayerList;
+        }
+    }
+
+    private void Start()
     {
         playerMenu.SetActive(true);
         monsterMenu.SetActive(false);
 
-        foreach (var player in players)
-        {
-            GameObject gameObject = Instantiate(playerButton, playerListArea, false);
-            PlayerButton pb = gameObject.GetComponent<PlayerButton>();
-            if (pb != null) pb.Setup(this);
-        }
-
         monsterManager = MonsterManager.Instance;
-        if(monsterManager != null)
+        if (monsterManager != null)
         {
-            foreach(Monster monster in monsterManager.Monsters)
+            foreach (Monster monster in monsterManager.Monsters)
             {
-                GameObject gameObject = Instantiate(monsterButton, monsterListArea, false);
-                MonsterButton mb = gameObject.GetComponent<MonsterButton>();
-                mb.Setup(monster);
+                GameObject btnObj = Instantiate(monsterButton, monsterListArea, false);
+                MonsterButton mb = btnObj.GetComponent<MonsterButton>();
+                if (mb != null) mb.Setup(monster);
             }
         }
+    }
+
+    private void RefreshPlayerList()
+    {
+        foreach (Transform child in playerListArea)
+        {
+            Destroy(child.gameObject);
+        }
+
+        var manager = GetMultiplayerManager();
+        if (manager == null) return;
+
+        foreach (Player player in manager.GetPlayers())
+        {
+            GameObject btnObj = Instantiate(playerButton, playerListArea, false);
+            PlayerButton pb = btnObj.GetComponent<PlayerButton>();
+            if (pb != null)
+            {
+                string displayName = string.IsNullOrEmpty(player.NickName)
+                    ? $"Player {player.ActorNumber}"
+                    : player.NickName;
+                int score = manager.GetPlayerScore(player);
+
+                pb.Setup(this, displayName, score, player.ActorNumber);
+            }
+        }
+    }
+
+    private MultiplayerManager GetMultiplayerManager()
+    {
+        if (multiplayerManager == null)
+        {
+            multiplayerManager = MultiplayerManager.Instance;
+        }
+        return multiplayerManager;
     }
 
     public void OpenMonsterMenu()
@@ -52,6 +98,7 @@ public class PhoneHandler : MonoBehaviour
         playerMenu.SetActive(false);
         monsterMenu.SetActive(true);
     }
+
     public void OpenPlayerMenu()
     {
         playerMenu.SetActive(true);

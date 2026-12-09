@@ -1,16 +1,18 @@
 using ExitGames.Client.Photon;
 using Photon.Pun;
-using Photon.Realtime;
 using System;
 using UnityEngine;
 
 public class Monster : MonoBehaviourPunCallbacks
 {
     public static Action<Monster> onMonsterAggressionUpdate;
+
     [SerializeField] private string monsterName;
     public string MonsterName => monsterName;
-    private int aggression;
+
+    private int aggression = 0;
     public int Aggression => aggression;
+
     public enum MasterState
     {
         Active,
@@ -30,8 +32,10 @@ public class Monster : MonoBehaviourPunCallbacks
     protected ActionState currentActionState;
     public ActionState CurrentActionState => currentActionState;
 
-    public override void OnRoomPropertiesUpdate(ExitGames.Client.Photon.Hashtable propertiesThatChanged)
+    public override void OnRoomPropertiesUpdate(Hashtable propertiesThatChanged)
     {
+        if (PhotonNetwork.LocalPlayer == null) return;
+
         string myNetworkKey = $"{PhotonNetwork.LocalPlayer.ActorNumber}_{MonsterName}";
 
         if (propertiesThatChanged.ContainsKey(myNetworkKey))
@@ -40,48 +44,65 @@ public class Monster : MonoBehaviourPunCallbacks
             UpdateAggression(newAggression);
         }
     }
+
     private int UpdateAggression(int newAggressionTotal)
     {
-        aggression = newAggressionTotal;
+        bool wasInactive = aggression <= 0 || currentMasterState == MasterState.Inactive;
+        aggression = Mathf.Max(0, newAggressionTotal);
+
+        if (aggression <= 0)
+        {
+            currentMasterState = MasterState.Inactive;
+        }
+        else if (wasInactive)
+        {
+            currentMasterState = MasterState.Active;
+            currentActionState = ActionState.Approaching;
+            OnMonsterActivated();
+        }
+
         onMonsterAggressionUpdate?.Invoke(this);
         return aggression;
     }
+
+    protected virtual void OnMonsterActivated() { }
+
     #region StateLogic
     protected virtual void Start()
     {
         currentMasterState = MasterState.Inactive;
     }
 
-    // Update is called once per frame
     protected virtual void Update()
     {
         switch (currentMasterState)
         {
             case MasterState.Active:
-                ActiveUpdate(); 
+                ActiveUpdate();
                 break;
             case MasterState.Inactive:
-                InactiveUpdate(); 
+                InactiveUpdate();
                 break;
             case MasterState.Paused:
                 PausedUpdate();
                 break;
         }
     }
+
     protected virtual void ActiveUpdate()
     {
         switch (currentActionState)
         {
-            case (ActionState.Approaching):
-                ApproachingUpdate(); 
+            case ActionState.Approaching:
+                ApproachingUpdate();
                 break;
-            case (ActionState.Attacking):
+            case ActionState.Attacking:
                 AttackingUpdate();
                 break;
-            case (ActionState.Jumpscare):
+            case ActionState.Jumpscare:
                 JumpscareUpdate();
                 break;
-            case (ActionState.Retreating):
+            case ActionState.Retreating:
                 RetreatingUpdate();
                 break;
         }
@@ -96,6 +117,7 @@ public class Monster : MonoBehaviourPunCallbacks
             Debug.Log($"changing state {targetState}");
         }
     }
+
     protected void RunStateTimer(GameTimer timer, MasterState targetState)
     {
         timer.Tick(Time.deltaTime);
@@ -105,6 +127,7 @@ public class Monster : MonoBehaviourPunCallbacks
             Debug.Log($"changing master state {targetState}");
         }
     }
+
     protected virtual void ApproachingUpdate() { }
     protected virtual void AttackingUpdate() { }
     protected virtual void JumpscareUpdate() { }

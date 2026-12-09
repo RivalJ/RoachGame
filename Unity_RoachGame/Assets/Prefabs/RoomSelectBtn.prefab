@@ -134,6 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d57dcd0325988e418d4b952ebf4e21b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSelectBtn
+  roomNameText: {fileID: 8417969466778934746}
 --- !u!1 &6012372748490199434
 GameObject:
   m_ObjectHideFlags: 0

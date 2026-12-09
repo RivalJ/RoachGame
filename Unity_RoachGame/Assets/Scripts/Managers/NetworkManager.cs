@@ -4,11 +4,24 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Photon.Realtime;
+using System;
 public class NetworkManager : MonoBehaviourPunCallbacks
 {
     public static NetworkManager Instance { get; private set; }
     [SerializeField] private Rooms rooms;
     public Rooms Rooms => rooms;
+    public event Action OnRoomCacheUpdated;
+
+    private string[] firstNames = {
+        "Bob",
+        "Aushlegh",
+        "Stump",
+        "John",
+        "Splimbo",
+        "Grubly",
+        "Gibby",
+        "GumTooth"
+    };
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -19,12 +32,26 @@ public class NetworkManager : MonoBehaviourPunCallbacks
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            rooms = Instantiate(rooms);
+            PhotonNetwork.AutomaticallySyncScene = true;
         }
     }
     void Start()
     {
-        if (!PhotonNetwork.IsConnectedAndReady) SceneManager.LoadScene("MainMenu");
-        PhotonNetwork.ConnectUsingSettings();
+        if (!PhotonNetwork.IsConnectedAndReady)
+        {
+            if (SceneManager.GetActiveScene().name != "MainMenu")
+            {
+                SceneManager.LoadScene("MainMenu");
+            }
+
+            if (string.IsNullOrEmpty(PhotonNetwork.NickName))
+            {
+                PhotonNetwork.NickName = GetRandomNickName();
+            }
+
+            PhotonNetwork.ConnectUsingSettings();
+        }
     }
     public override void OnJoinedLobby()
     {
@@ -33,6 +60,7 @@ public class NetworkManager : MonoBehaviourPunCallbacks
 
     public void JoinLobby()
     {
+        rooms.ClearCache();
         PhotonNetwork.JoinLobby();
     }
 
@@ -53,13 +81,16 @@ public class NetworkManager : MonoBehaviourPunCallbacks
             }
             else
             {
-                if (roomInfo.PlayerCount > 0)
-                {
-                    //stringBuilder.AppendLine($"Room name: {roomInfo.Name}   Player Count: {roomInfo.PlayerCount}");
-                    rooms.CacheRoom(roomInfo.Name, new Rooms.CachedRoom(roomInfo.PlayerCount));
-                }
+                rooms.CacheRoom(roomInfo.Name, new Rooms.CachedRoom(roomInfo.PlayerCount));
             }
         }
+        OnRoomCacheUpdated?.Invoke();
+    }
+    private string GetRandomNickName()
+    {
+        string firstName = firstNames[UnityEngine.Random.Range(0, firstNames.Length)];
+        char lastInitial = (char)UnityEngine.Random.Range('A', 'Z' + 1);
 
+        return $"{firstName} {lastInitial}.";
     }
 }

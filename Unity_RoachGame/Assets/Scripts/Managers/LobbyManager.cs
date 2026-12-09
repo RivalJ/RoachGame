@@ -2,7 +2,9 @@ using Photon.Pun;
 using Photon.Realtime;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LobbyManager : MonoBehaviourPunCallbacks
 {
@@ -13,23 +15,35 @@ public class LobbyManager : MonoBehaviourPunCallbacks
      * when the room list updates, create a list of room names that no longer exist within list of existing rooms
      * feed that list to the dictionary to destroy each room that is closed
      */
+    [Header("Primary UI")]
     private NetworkManager networkManager;
     [SerializeField] private RectTransform roomListArea;
     [SerializeField] private GameObject roomSelectBtn;
     private Dictionary<string, GameObject> buttonLookup = new Dictionary<string, GameObject>();
+
+    [Header("Create Room UI")]
+    [SerializeField] private TMP_InputField roomNameInput;
+    [SerializeField] private Button createRoomButton;
+    [SerializeField] private byte maxPlayersPerRoom = 4;
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        networkManager = NetworkManager.Instance;
+        networkManager.OnRoomCacheUpdated += OnRoomCacheUpdate;
+    }
+    public override void OnDisable()
+    {
+        base.OnDisable();
+        networkManager.OnRoomCacheUpdated -= OnRoomCacheUpdate;
+    }
     void Start()
     {
-        networkManager = NetworkManager.Instance;
-        CreateNewRoomButtons(networkManager.Rooms.CachedRooms.Keys);
+
+        if(networkManager != null) CreateNewRoomButtons(networkManager.Rooms.CachedRooms.Keys);
+        OnRoomCacheUpdate();
     }
 
-    
-    void Update()
-    {
-        
-    }
-
-    public override void OnRoomListUpdate(List<RoomInfo> roomList)
+    private void OnRoomCacheUpdate()
     {
         IEnumerable<string> roomCacheKeys = networkManager.Rooms.CachedRooms.Keys;//just to make the next line(s) more clear
         ClearDeadRooms(roomCacheKeys);
@@ -41,6 +55,11 @@ public class LobbyManager : MonoBehaviourPunCallbacks
     {
         GameObject newButton = Instantiate(roomSelectBtn, roomListArea);
         buttonLookup[newRoomName] = newButton;
+
+        if (newButton.TryGetComponent(out RoomSelectBtn btnScript))
+        {
+            btnScript.Setup(newRoomName);
+        }
     }
 
     private void CreateNewRoomButtons(IEnumerable<string> roomCacheKeys)
@@ -62,7 +81,36 @@ public class LobbyManager : MonoBehaviourPunCallbacks
             if (buttonLookup.ContainsKey(deadRoom))
             {
                 Destroy(buttonLookup[deadRoom]);
+                buttonLookup.Remove(deadRoom);
             }
+        }
+    }
+
+    public void CreateRoom()
+    {
+        string roomName = roomNameInput != null ? roomNameInput.text.Trim() : string.Empty;
+        if (string.IsNullOrEmpty(roomName) || !PhotonNetwork.InLobby) return;
+
+        if (createRoomButton != null) createRoomButton.interactable = false;
+
+        RoomOptions roomOptions = new RoomOptions
+        {
+            MaxPlayers = maxPlayersPerRoom,
+            IsVisible = true,
+            IsOpen = true
+        };
+
+        PhotonNetwork.CreateRoom(roomName, roomOptions);
+
+
+    }
+
+    public override void OnJoinedRoom()
+    {
+        Debug.Log($"Joined room: {PhotonNetwork.CurrentRoom.Name}");
+        if (PhotonNetwork.IsMasterClient)
+        {
+            PhotonNetwork.LoadLevel("RoomScene");
         }
     }
 }
